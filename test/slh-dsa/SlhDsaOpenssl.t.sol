@@ -4,8 +4,8 @@ pragma solidity ^0.8.24;
 import {Base} from "../utils/Base.sol";
 import {SlhDsaHarness} from "./SlhDsaHarness.sol";
 
-/// @dev Signatures made by OpenSSL 3.5 (script/gen-slh-dsa.mjs): all verify, and every kind of change is refused.
-contract SlhDsaOpensslTest is Base {
+/// @dev Loads the OpenSSL vectors (test/vectors/slh-dsa/openssl-*.json).
+abstract contract SlhDsaOpensslVectors is Base {
     SlhDsaHarness internal h;
 
     string internal constant S = "./test/vectors/slh-dsa/openssl-sha2-128s.json";
@@ -30,6 +30,10 @@ contract SlhDsaOpensslTest is Base {
         s.ctx = vm.parseJsonBytes(j, string.concat(p, ".context"));
         s.sig = vm.parseJsonBytes(j, string.concat(p, ".signature"));
     }
+}
+
+/// @dev Signatures made by OpenSSL 3.5 (script/gen-slh-dsa.mjs): all verify, and every kind of change is refused.
+contract SlhDsaOpensslTest is SlhDsaOpensslVectors {
 
     function _all(string memory file, bool fast) internal view {
         for (uint256 i; i < 8; ++i) {
