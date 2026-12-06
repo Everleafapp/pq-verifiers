@@ -18,3 +18,7 @@ seed = "0x2026"
 
 [profile.ci.fuzz]
 runs = 2000
+
+[lint]
+# `1 << n` is intended everywhere it appears (bit masks), not a swapped shift.
+exclude_lints = ["incorrect-shift"]
