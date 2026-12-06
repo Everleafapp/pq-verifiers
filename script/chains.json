@@ -1,0 +1,161 @@
+{
+ "_note": "Public RPC endpoints (no keys) and the CoinGecko id of each chain's native gas token. The first RPC that answers with the right chain id is used.",
+ "chains": [
+  {
+   "key": "elysium",
+   "name": "Elysium",
+   "chainId": 99901,
+   "native": "HYPE",
+   "coingecko": "hyperliquid",
+   "rpcs": [
+    "https://rpc.elysium.kinetiq.xyz",
+    "https://elysium-rpc.publicnode.com",
+    "https://elysium.drpc.org",
+    "https://elysium-mainnet.drpc.org"
+   ]
+  },
+  {
+   "key": "bsc",
+   "name": "BNB Chain",
+   "chainId": 56,
+   "native": "BNB",
+   "coingecko": "binancecoin",
+   "rpcs": [
+    "https://rpc-bsc.48.club",
+    "https://rpc-bsc.blockmachine.io",
+    "https://bsc-rpc.blockreq.com/v1/rpc/public",
+    "https://bsc.rpc.sentio.xyz"
+   ]
+  },
+  {
+   "key": "hyperevm",
+   "name": "HyperEVM",
+   "chainId": 999,
+   "native": "HYPE",
+   "coingecko": "hyperliquid",
+   "rpcs": [
+    "https://hyperliquid.drpc.org",
+    "https://hyperliquid-rpc.publicnode.com",
+    "https://hyperliquid.api.pocket.network",
+    "https://hyperevm.rpc.sentio.xyz"
+   ]
+  },
+  {
+   "key": "base",
+   "name": "Base",
+   "chainId": 8453,
+   "native": "ETH",
+   "coingecko": "ethereum",
+   "rpcs": [
+    "https://base.drpc.org",
+    "https://base.daybreak-rpc.network",
+    "https://rpc-base.blockmachine.io",
+    "https://gateway.tenderly.co/public/base"
+   ]
+  },
+  {
+   "key": "robinhood",
+   "name": "Robinhood Chain",
+   "chainId": 4663,
+   "native": "ETH",
+   "coingecko": "ethereum",
+   "rpcs": [
+    "https://robinhood.daybreak-rpc.network",
+    "https://robinhood.drpc.org",
+    "https://rpc-robinhood.globalstake.io",
+    "https://rpc-robinhood.blockmachine.io"
+   ]
+  },
+  {
+   "key": "arbitrum",
+   "name": "Arbitrum One",
+   "chainId": 42161,
+   "native": "ETH",
+   "coingecko": "ethereum",
+   "rpcs": [
+    "https://arbitrum.drpc.org",
+    "https://arbitrum.daybreak-rpc.network",
+    "https://arbitrum.gateway.tenderly.co",
+    "https://rpc-arbitrum.blockmachine.io"
+   ]
+  },
+  {
+   "key": "avalanche",
+   "name": "Avalanche C-Chain",
+   "chainId": 43114,
+   "native": "AVAX",
+   "coingecko": "avalanche-2",
+   "rpcs": [
+    "https://avalanche.drpc.org",
+    "https://avalanche-mainnet.gateway.tenderly.co",
+    "https://avalanche-rpc.blockreq.com/v1/rpc/public",
+    "https://avalanche.rpc.sentio.xyz"
+   ]
+  },
+  {
+   "key": "arc",
+   "name": "Arc",
+   "chainId": 5042,
+   "native": "USDC",
+   "coingecko": "usd-coin",
+   "rpcs": [
+    "https://rpc.blockdaemon.mainnet.arc.io",
+    "https://rpc.drpc.mainnet.arc.io",
+    "https://rpc.quicknode.mainnet.arc.io",
+    "https://rpc.mainnet.arc.io"
+   ]
+  },
+  {
+   "key": "monad",
+   "name": "Monad",
+   "chainId": 143,
+   "native": "MON",
+   "coingecko": "monad",
+   "rpcs": [
+    "https://rpc3.monad.xyz",
+    "https://rpc.monad.xyz",
+    "https://rpc-mainnet.monadinfra.com",
+    "https://infra.originstake.com/monad/evm"
+   ]
+  },
+  {
+   "key": "xlayer",
+   "name": "X Layer",
+   "chainId": 196,
+   "native": "OKB",
+   "coingecko": "okb",
+   "rpcs": [
+    "https://xlayerrpc.okx.com",
+    "https://rpc.xlayer.tech",
+    "https://xlayer.drpc.org",
+    "https://xlayer-mainnet.rpc.sentio.xyz"
+   ]
+  },
+  {
+   "key": "stable",
+   "name": "Stable",
+   "chainId": 988,
+   "native": "USDT0",
+   "coingecko": "usdt0",
+   "rpcs": [
+    "https://rpc.stable.xyz",
+    "https://stable.drpc.org",
+    "https://stable-mainnet.drpc.org",
+    "https://stable-mainnet.rpc.sentio.xyz"
+   ]
+  },
+  {
+   "key": "megaeth",
+   "name": "MegaETH",
+   "chainId": 4326,
+   "native": "ETH",
+   "coingecko": "ethereum",
+   "rpcs": [
+    "https://mainnet.megaeth.com/rpc",
+    "https://megaeth.drpc.org",
+    "https://megaeth.rpc.sentio.xyz",
+    "https://rpc-megaeth-mainnet.globalstake.io"
+   ]
+  }
+ ]
+}
