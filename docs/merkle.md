@@ -41,4 +41,4 @@ of reverting. A wrong sibling or leaf never reverts; it simply yields another ro
   one index bit changes the root; out-of-range inputs are refused.
 
 Gas (`snapshots/merkle.json`, one external call including ABI decoding): 4,096 for a height-12 path and 9,356 for
-height 32 with `rootTweakedCalldata`; a level is one 128-byte keccak256 plus two `mstore`s of the address and nodes.
+height 32 with `rootTweakedCalldata`; a level is one 128-byte keccak256 plus three `mstore`s (address word and the two children).
