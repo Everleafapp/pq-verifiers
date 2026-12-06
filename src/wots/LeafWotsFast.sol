@@ -35,6 +35,9 @@ library LeafWotsFast {
 
     uint256 private constant STEP = 0x1000000000000000000000000000000000000; // 1 << 144: one chain step in adrs
     uint256 private constant T_LEAF = 0x0100000000000000000000000000000000000000000000000000000000000000; // 1 << 248
+    uint256 private constant NIB = 0x0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f;
+    uint256 private constant LANE16 = 0x00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff;
+    uint256 private constant ONES16 = 0x0001000100010001000100010001000100010001000100010001000100010001;
     uint256 private constant T_NODE = 0x0200000000000000000000000000000000000000000000000000000000000000; // 2 << 248
 
     /// @notice The base-W digits a digest is signed as: LEN1 message digits (most significant first), then the LEN2
@@ -70,29 +73,65 @@ library LeafWotsFast {
             mstore(m, pubSeed)
             mstore(add(m, 0x60), pubSeed)
             let pre := or(or(shl(240, kind), shl(208, epoch)), shl(176, leafIndex))
+            let ma := add(m, 0x20)
+            let mx := add(m, 0x40)
 
-            // Checksum over the message digits.
-            let csum := 0
-            for { let i := 0 } lt(i, LEN1) { i := add(i, 1) } {
-                csum := add(csum, sub(W1, and(shr(sub(sub(256, LOG_W), mul(LOG_W, i)), digest), W1)))
-            }
+            // Checksum sum(15 - digit) = 960 - sum of the 64 nibbles, summed in parallel lanes: nibble pairs into
+            // bytes (<= 30), byte pairs into 16-bit lanes (<= 60), then one multiply adds all 16 lanes into the top
+            // lane (every partial sum is <= 960, so no lane carries into the next).
+            let x1 := add(and(digest, NIB), and(shr(4, digest), NIB))
+            let x2 := add(and(x1, LANE16), and(shr(8, x1), LANE16))
+            let csum := sub(960, shr(240, mul(x2, ONES16)))
 
-            let m20 := add(m, 0x20)
-            let m40 := add(m, 0x40)
+            // Message chains 0..63, then checksum chains 64..66. Each chain runs from its digit d to step 14,
+            // four steps per loop turn and the remaining 0..3 after (adrs = pre | chain << 160 | step << 144).
+            let dg := digest
             for { let i := 0 } lt(i, LEN) { i := add(i, 1) } {
                 let d
                 switch lt(i, LEN1)
-                case 1 { d := and(shr(sub(sub(256, LOG_W), mul(LOG_W, i)), digest), W1) }
-                default { d := and(shr(mul(LOG_W, sub(sub(LEN, 1), i)), csum), W1) }
+                case 1 {
+                    d := shr(252, dg)
+                    dg := shl(4, dg)
+                }
+                default { d := and(shr(shl(2, sub(sub(LEN, 1), i)), csum), W1) }
 
                 let x := calldataload(add(sig, shl(5, i)))
-                let ad := or(pre, shl(160, i))
-                // Walk the chain from step d to the end (step W - 1): adrs = ad | step << 144.
-                let end := or(ad, shl(144, W1))
-                for { let a := or(ad, shl(144, d)) } lt(a, end) { a := add(a, STEP) } {
-                    mstore(m20, a)
-                    mstore(m40, x)
+                let a := or(or(pre, shl(160, i)), shl(144, d))
+                let n := sub(W1, d)
+                for {} gt(n, 3) { n := sub(n, 4) } {
+                    mstore(ma, a)
+                    mstore(mx, x)
                     x := keccak256(m, 0x60)
+                    a := add(a, STEP)
+                    mstore(ma, a)
+                    mstore(mx, x)
+                    x := keccak256(m, 0x60)
+                    a := add(a, STEP)
+                    mstore(ma, a)
+                    mstore(mx, x)
+                    x := keccak256(m, 0x60)
+                    a := add(a, STEP)
+                    mstore(ma, a)
+                    mstore(mx, x)
+                    x := keccak256(m, 0x60)
+                    a := add(a, STEP)
+                }
+                if n {
+                    mstore(ma, a)
+                    mstore(mx, x)
+                    x := keccak256(m, 0x60)
+                    if gt(n, 1) {
+                        a := add(a, STEP)
+                        mstore(ma, a)
+                        mstore(mx, x)
+                        x := keccak256(m, 0x60)
+                        if gt(n, 2) {
+                            a := add(a, STEP)
+                            mstore(ma, a)
+                            mstore(mx, x)
+                            x := keccak256(m, 0x60)
+                        }
+                    }
                 }
                 mstore(add(m, add(0xa0, shl(5, i))), x) // pk_i
             }
