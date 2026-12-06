@@ -36,7 +36,7 @@ abstract contract Base {
         if (a != b) revert(string.concat(what, ": bytes32 mismatch"));
     }
 
-    function assertEq(uint256 a, uint256 b, string memory what) internal view {
+    function assertEq(uint256 a, uint256 b, string memory what) internal pure {
         if (a != b) revert(string.concat(what, ": ", vm.toString(a), " != ", vm.toString(b)));
     }
 
