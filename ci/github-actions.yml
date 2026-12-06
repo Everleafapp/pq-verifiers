@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: forge test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: foundry-rs/foundry-toolchain@v1
+      - name: Build
+        run: forge build --sizes
+      - name: Tests, vectors and fuzz (2,000 runs)
+        run: FOUNDRY_PROFILE=ci forge test -vv
+      - name: Gas snapshots are up to date
+        run: git diff --exit-code -- snapshots/
+
+  scripts:
+    name: scripts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: foundry-rs/foundry-toolchain@v1
+      - name: Re-extract the ACVP vectors and compare
+        run: node script/acvp-slh-dsa.mjs && git diff --exit-code -- test/vectors/slh-dsa/sha2-128s.json test/vectors/slh-dsa/sha2-128f.json
+      - name: Local gas table (no network)
+        run: forge test --match-path 'test/gas/*' && node script/gas-table.mjs --offline && git diff --exit-code -- README.md
