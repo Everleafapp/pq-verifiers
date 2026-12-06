@@ -21,3 +21,10 @@ hash the message with SHA-3, SHAKE or SHA-512 on chain.
 
 The invalid cases cover a modified message, a modified R, FORS or hypertree part of the signature, and signatures one
 byte too long or too short.
+
+## OpenSSL vectors
+
+`openssl-sha2-128s.json` and `openssl-sha2-128f.json` are signed by OpenSSL 3.5.5 (through `node:crypto` in
+Node 24, `script/gen-slh-dsa.mjs`), an implementation independent of both ACVP and this repository: 8 valid
+pure SLH-DSA signatures per set over 32-byte messages, half with an empty context. They are also the inputs of the
+gas measurements, because a 32-byte digest is what a contract usually verifies. The keys were discarded.
