@@ -11,6 +11,9 @@ optimizer = true
 optimizer_runs = 10000
 fs_permissions = [{ access = "read", path = "./test/vectors" }, { access = "read-write", path = "./snapshots" }]
 gas_snapshot_check = false
+# The ACVP suites hand 1-2 MB JSON files to the parse cheatcodes many times; the memory that costs counts against
+# the test's gas. It has nothing to do with the verifiers' gas, which the gas tests measure per call.
+gas_limit = "18446744073709551615"
 
 [fuzz]
 runs = 256
