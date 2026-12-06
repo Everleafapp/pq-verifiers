@@ -225,8 +225,16 @@ library SlhDsaSha2 {
                     }
                     default { dd := and(shr(shl(2, sub(34, i)), csum), 15) }
                     let x := and(calldataload(add(sp, shl(4, i))), HI)
-                    let ad := or(kp, shl(32, i))
-                    for {} lt(dd, 15) { dd := add(dd, 1) } { x := hF(b, or(ad, dd), x) }
+                    // F inlined (this loop is about 85% of all hashes): the ADRSc word is kept pre-shifted, one
+                    // hash address step is 1 << 80 in it.
+                    let aw := shl(80, or(or(kp, shl(32, i)), dd))
+                    let end := shl(80, or(or(kp, shl(32, i)), 15))
+                    for {} lt(aw, end) { aw := add(aw, 0x100000000000000000000) } {
+                        mstore(add(b, 0x40), aw)
+                        mstore(add(b, 0x56), x)
+                        if iszero(staticcall(gas(), 2, b, 0x66, 0x00, 0x20)) { revert(0, 0) }
+                        x := and(mload(0x00), HI)
+                    }
                     mstore(add(t, add(0x56, shl(4, i))), x)
                 }
                 if iszero(staticcall(gas(), 2, t, 0x286, 0x00, 0x20)) { revert(0, 0) } // 0x56 + 35 * 16
