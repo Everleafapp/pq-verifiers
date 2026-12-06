@@ -18,6 +18,8 @@ interface Vm {
     function toString(uint256 value) external pure returns (string memory);
     function assume(bool condition) external pure;
     function snapshotGasLastCall(string calldata group, string calldata name) external returns (uint256 gasUsed);
+    function writeFile(string calldata path, string calldata data) external;
+    function toString(bytes calldata value) external pure returns (string memory);
     function snapshotValue(string calldata group, string calldata name, uint256 value) external;
 }
 

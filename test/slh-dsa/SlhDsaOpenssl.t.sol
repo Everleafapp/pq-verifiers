@@ -18,7 +18,7 @@ abstract contract SlhDsaOpensslVectors is Base {
         bytes sig;
     }
 
-    function setUp() public {
+    function setUp() public virtual {
         h = new SlhDsaHarness();
     }
 
