@@ -80,6 +80,26 @@ a single reading and move quickly, especially on L2s and in congestion. Re-run `
 current numbers; each run is kept in [`gas/`](gas).
 
 <!-- gas-chains:start -->
+Measured 2026-12-06T15:09:06Z by `node script/gas-table.mjs`: gas price from `eth_gasPrice`, token prices from CoinGecko, one verify transaction per scheme (gas from `eth_estimateGas` with the harness placed by a state override). Prices move by the minute; rerun the script for today's numbers.
+
+| Chain | Gas price (gwei) | Native token (USD) | Leaf WOTS+ | SLH-DSA-SHA2-128s | SLH-DSA-SHA2-128f | Notes |
+|---|---|---|---|---|---|---|
+| Elysium | 0.500 | HYPE $61.97 | 129,719 gas<br>$0.0040 | 960,182 gas<br>$0.030 | 2,712,570 gas<br>$0.084 | Arbitrum Nitro: L1 cost is inside the gas estimate (L1 part now 0 / 0 / 0 gas) |
+| BNB Chain | 0.0500 | BNB $452 | 129,719 gas<br>$0.0029 | 960,182 gas<br>$0.022 | 2,712,570 gas<br>$0.061 | - |
+| HyperEVM | 0.236 | HYPE $61.97 | 129,719 gas<br>$0.0019 | 960,182 gas<br>$0.014 | 2,712,570 gas<br>$0.040 | - |
+| Base | 0.00604 | ETH $1421 | 129,719 gas + L1 fee<br>$0.0012 | 960,182 gas + L1 fee<br>$0.0085 | 2,712,570 gas + L1 fee<br>$0.024 | OP Stack: L1 data fee (oracle upper bound) included |
+| Robinhood Chain | 0.0200 | ETH $1421 | 130,007 gas<br>$0.0037 | 961,005 gas<br>$0.027 | 2,714,323 gas<br>$0.077 | Arbitrum Nitro: L1 cost is inside the gas estimate (L1 part now 287 / 813 / 1,731 gas) |
+| Arbitrum One | 0.0204 | ETH $1421 | 129,719 gas<br>$0.0038 | 960,182 gas<br>$0.028 | 2,712,570 gas<br>$0.079 | Arbitrum Nitro: L1 cost is inside the gas estimate (L1 part now 0 / 0 / 0 gas) |
+| Avalanche C-Chain | 7.54 | AVAX $5.61 | 149,333 gas<br>$0.0063 | 960,182 gas<br>$0.041 | 2,712,570 gas<br>$0.115 | - |
+| Arc | 30.00 | USDC $1.000 | 129,719 gas<br>$0.0039 | 960,182 gas<br>$0.029 | 2,712,570 gas<br>$0.081 | - |
+| Monad | 102.00 | MON $0.0076 | 129,518 gas<br>$0.00010 | 960,009 gas<br>$0.00075 | 2,712,386 gas<br>$0.0021 | - |
+| X Layer | 0.0200 | OKB $73.36 | 129,719 gas<br>$0.00019 | 960,182 gas<br>$0.0014 | 2,712,570 gas<br>$0.0040 | OP Stack: L1 data fee (oracle upper bound) included, 0 at this reading |
+| Stable | 1.13 | USDT0 $0.999 | 128,626 gas<br>$0.00014 | 951,463 gas<br>$0.0011 | 2,690,053 gas<br>$0.0030 | - |
+| MegaETH | 0.00100 | ETH $1421 | 1,208,066 gas + L1 fee<br>$0.0017 | 3,586,021 gas + L1 fee<br>$0.0052 | 7,700,063 gas + L1 fee<br>$0.011 | OP Stack: L1 data fee (oracle upper bound) included; MegaETH has its own gas schedule: its estimate is several times the Ethereum figure, at a far lower price per gas |
+
+- Leaf WOTS+: cheapest Monad ($0.00010), most expensive Avalanche C-Chain ($0.0063)
+- SLH-DSA-SHA2-128s: cheapest Monad ($0.00075), most expensive Avalanche C-Chain ($0.041)
+- SLH-DSA-SHA2-128f: cheapest Monad ($0.0021), most expensive Avalanche C-Chain ($0.115)
 <!-- gas-chains:end -->
 
 ## Layout

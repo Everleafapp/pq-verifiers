@@ -1,0 +1,423 @@
+{
+ "measuredAt": "2026-12-06T15:09:06Z",
+ "prices": {
+  "hyperliquid": {
+   "usd": 61.97
+  },
+  "binancecoin": {
+   "usd": 452.26
+  },
+  "ethereum": {
+   "usd": 1421.03
+  },
+  "avalanche-2": {
+   "usd": 5.61
+  },
+  "usd-coin": {
+   "usd": 0.999633
+  },
+  "monad": {
+   "usd": 0.00764869
+  },
+  "okb": {
+   "usd": 73.36
+  },
+  "usdt0": {
+   "usd": 0.999105
+  }
+ },
+ "local": [
+  {
+   "id": "leaf-wots",
+   "sigBytes": 2528,
+   "pkBytes": 64,
+   "calldata": {
+    "bytes": 2724,
+    "zero": 99,
+    "nonzero": 2625,
+    "standard": 42396,
+    "floor": 126990
+   },
+   "verifyGas": {
+    "mean": 66719,
+    "min": 59923,
+    "max": 77512
+   },
+   "representativeExecGas": 65230,
+   "txLegacy": 128626,
+   "tx7623": 128626
+  },
+  {
+   "id": "slh-dsa-sha2-128s",
+   "sigBytes": 7856,
+   "pkBytes": 32,
+   "calldata": {
+    "bytes": 8164,
+    "zero": 259,
+    "nonzero": 7905,
+    "standard": 127516,
+    "floor": 339790
+   },
+   "verifyGas": {
+    "mean": 827447,
+    "min": 802947,
+    "max": 868583
+   },
+   "representativeExecGas": 802947,
+   "txLegacy": 951463,
+   "tx7623": 951463
+  },
+  {
+   "id": "slh-dsa-sha2-128f",
+   "sigBytes": 17088,
+   "pkBytes": 32,
+   "calldata": {
+    "bytes": 17380,
+    "zero": 275,
+    "nonzero": 17105,
+    "standard": 274780,
+    "floor": 707950
+   },
+   "verifyGas": {
+    "mean": 2380894,
+    "min": 2318169,
+    "max": 2429633
+   },
+   "representativeExecGas": 2394273,
+   "txLegacy": 2690053,
+   "tx7623": 2690053
+  }
+ ],
+ "chains": [
+  {
+   "key": "elysium",
+   "name": "Elysium",
+   "chainId": 99901,
+   "native": "HYPE",
+   "schemes": {
+    "leaf-wots": {
+     "method": "estimateGas+override",
+     "gas": 129719,
+     "l1Gas": 0
+    },
+    "slh-dsa-sha2-128s": {
+     "method": "estimateGas+override",
+     "gas": 960182,
+     "l1Gas": 0
+    },
+    "slh-dsa-sha2-128f": {
+     "method": "estimateGas+override",
+     "gas": 2712570,
+     "l1Gas": 0
+    }
+   },
+   "rpc": "rpc.elysium.kinetiq.xyz",
+   "block": 18575317,
+   "gasPriceWei": "500050000",
+   "opStack": false,
+   "arbitrum": true,
+   "coingecko": "hyperliquid"
+  },
+  {
+   "key": "bsc",
+   "name": "BNB Chain",
+   "chainId": 56,
+   "native": "BNB",
+   "schemes": {
+    "leaf-wots": {
+     "method": "estimateGas+override",
+     "gas": 129719
+    },
+    "slh-dsa-sha2-128s": {
+     "method": "estimateGas+override",
+     "gas": 960182
+    },
+    "slh-dsa-sha2-128f": {
+     "method": "estimateGas+override",
+     "gas": 2712570
+    }
+   },
+   "rpc": "rpc-bsc.48.club",
+   "block": 137784354,
+   "gasPriceWei": "50000000",
+   "opStack": false,
+   "arbitrum": false,
+   "coingecko": "binancecoin"
+  },
+  {
+   "key": "hyperevm",
+   "name": "HyperEVM",
+   "chainId": 999,
+   "native": "HYPE",
+   "schemes": {
+    "leaf-wots": {
+     "method": "estimateGas+override",
+     "gas": 129719
+    },
+    "slh-dsa-sha2-128s": {
+     "method": "estimateGas+override",
+     "gas": 960182
+    },
+    "slh-dsa-sha2-128f": {
+     "method": "estimateGas+override",
+     "gas": 2712570
+    }
+   },
+   "rpc": "hyperliquid.drpc.org",
+   "block": 53184503,
+   "gasPriceWei": "236373728",
+   "opStack": false,
+   "arbitrum": false,
+   "coingecko": "hyperliquid"
+  },
+  {
+   "key": "base",
+   "name": "Base",
+   "chainId": 8453,
+   "native": "ETH",
+   "schemes": {
+    "leaf-wots": {
+     "method": "estimateGas+override",
+     "gas": 129719,
+     "l1FeeWei": "72466874254"
+    },
+    "slh-dsa-sha2-128s": {
+     "method": "estimateGas+override",
+     "gas": 960182,
+     "l1FeeWei": "212004582055"
+    },
+    "slh-dsa-sha2-128f": {
+     "method": "estimateGas+override",
+     "gas": 2712570,
+     "l1FeeWei": "448408697156"
+    }
+   },
+   "rpc": "base.drpc.org",
+   "block": 66896881,
+   "gasPriceWei": "6038669",
+   "opStack": true,
+   "arbitrum": false,
+   "coingecko": "ethereum"
+  },
+  {
+   "key": "robinhood",
+   "name": "Robinhood Chain",
+   "chainId": 4663,
+   "native": "ETH",
+   "schemes": {
+    "leaf-wots": {
+     "method": "estimateGas+override",
+     "gas": 130007,
+     "l1Gas": 287
+    },
+    "slh-dsa-sha2-128s": {
+     "method": "estimateGas+override",
+     "gas": 961005,
+     "l1Gas": 813
+    },
+    "slh-dsa-sha2-128f": {
+     "method": "estimateGas+override",
+     "gas": 2714323,
+     "l1Gas": 1731
+    }
+   },
+   "rpc": "robinhood.daybreak-rpc.network",
+   "block": 131537896,
+   "gasPriceWei": "20012000",
+   "opStack": false,
+   "arbitrum": true,
+   "coingecko": "ethereum"
+  },
+  {
+   "key": "arbitrum",
+   "name": "Arbitrum One",
+   "chainId": 42161,
+   "native": "ETH",
+   "schemes": {
+    "leaf-wots": {
+     "method": "estimateGas+override",
+     "gas": 129719,
+     "l1Gas": 0
+    },
+    "slh-dsa-sha2-128s": {
+     "method": "estimateGas+override",
+     "gas": 960182,
+     "l1Gas": 0
+    },
+    "slh-dsa-sha2-128f": {
+     "method": "estimateGas+override",
+     "gas": 2712570,
+     "l1Gas": 0
+    }
+   },
+   "rpc": "arbitrum.drpc.org",
+   "block": 530817401,
+   "gasPriceWei": "20418000",
+   "opStack": false,
+   "arbitrum": true,
+   "coingecko": "ethereum"
+  },
+  {
+   "key": "avalanche",
+   "name": "Avalanche C-Chain",
+   "chainId": 43114,
+   "native": "AVAX",
+   "schemes": {
+    "leaf-wots": {
+     "method": "estimateGas+override",
+     "gas": 149333
+    },
+    "slh-dsa-sha2-128s": {
+     "method": "estimateGas+override",
+     "gas": 960182
+    },
+    "slh-dsa-sha2-128f": {
+     "method": "estimateGas+override",
+     "gas": 2712570
+    }
+   },
+   "rpc": "avalanche.drpc.org",
+   "block": 102395062,
+   "gasPriceWei": "7542450991",
+   "opStack": false,
+   "arbitrum": false,
+   "coingecko": "avalanche-2"
+  },
+  {
+   "key": "arc",
+   "name": "Arc",
+   "chainId": 5042,
+   "native": "USDC",
+   "schemes": {
+    "leaf-wots": {
+     "method": "estimateGas+override",
+     "gas": 129719
+    },
+    "slh-dsa-sha2-128s": {
+     "method": "estimateGas+override",
+     "gas": 960182
+    },
+    "slh-dsa-sha2-128f": {
+     "method": "estimateGas+override",
+     "gas": 2712570
+    }
+   },
+   "rpc": "rpc.blockdaemon.mainnet.arc.io",
+   "block": 34965566,
+   "gasPriceWei": "30000000000",
+   "opStack": false,
+   "arbitrum": false,
+   "coingecko": "usd-coin"
+  },
+  {
+   "key": "monad",
+   "name": "Monad",
+   "chainId": 143,
+   "native": "MON",
+   "schemes": {
+    "leaf-wots": {
+     "method": "estimateGas+override",
+     "gas": 129518
+    },
+    "slh-dsa-sha2-128s": {
+     "method": "estimateGas+override",
+     "gas": 960009
+    },
+    "slh-dsa-sha2-128f": {
+     "method": "estimateGas+override",
+     "gas": 2712386
+    }
+   },
+   "rpc": "rpc3.monad.xyz",
+   "block": 128468715,
+   "gasPriceWei": "102000000000",
+   "opStack": false,
+   "arbitrum": false,
+   "coingecko": "monad"
+  },
+  {
+   "key": "xlayer",
+   "name": "X Layer",
+   "chainId": 196,
+   "native": "OKB",
+   "schemes": {
+    "leaf-wots": {
+     "method": "estimateGas+override",
+     "gas": 129719,
+     "l1FeeWei": "0"
+    },
+    "slh-dsa-sha2-128s": {
+     "method": "estimateGas+override",
+     "gas": 960182,
+     "l1FeeWei": "0"
+    },
+    "slh-dsa-sha2-128f": {
+     "method": "estimateGas+override",
+     "gas": 2712570,
+     "l1FeeWei": "0"
+    }
+   },
+   "rpc": "xlayerrpc.okx.com",
+   "block": 77800721,
+   "gasPriceWei": "20000001",
+   "opStack": true,
+   "arbitrum": false,
+   "coingecko": "okb"
+  },
+  {
+   "key": "stable",
+   "name": "Stable",
+   "chainId": 988,
+   "native": "USDT0",
+   "schemes": {
+    "leaf-wots": {
+     "method": "estimateGas+override",
+     "gas": 128626
+    },
+    "slh-dsa-sha2-128s": {
+     "method": "estimateGas+override",
+     "gas": 951463
+    },
+    "slh-dsa-sha2-128f": {
+     "method": "estimateGas+override",
+     "gas": 2690053
+    }
+   },
+   "rpc": "rpc.stable.xyz",
+   "block": 49568594,
+   "gasPriceWei": "1125000000",
+   "opStack": false,
+   "arbitrum": false,
+   "coingecko": "usdt0"
+  },
+  {
+   "key": "megaeth",
+   "name": "MegaETH",
+   "chainId": 4326,
+   "native": "ETH",
+   "schemes": {
+    "leaf-wots": {
+     "method": "estimateGas+override",
+     "gas": 1208066,
+     "l1FeeWei": "19988333186"
+    },
+    "slh-dsa-sha2-128s": {
+     "method": "estimateGas+override",
+     "gas": 3586021,
+     "l1FeeWei": "58476624895"
+    },
+    "slh-dsa-sha2-128f": {
+     "method": "estimateGas+override",
+     "gas": 7700063,
+     "l1FeeWei": "123683304055"
+    }
+   },
+   "rpc": "mainnet.megaeth.com",
+   "block": 33772749,
+   "gasPriceWei": "1000000",
+   "opStack": true,
+   "arbitrum": false,
+   "coingecko": "ethereum"
+  }
+ ]
+}
