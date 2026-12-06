@@ -18,6 +18,7 @@ interface Vm {
     function toString(uint256 value) external pure returns (string memory);
     function assume(bool condition) external pure;
     function snapshotGasLastCall(string calldata group, string calldata name) external returns (uint256 gasUsed);
+    function snapshotValue(string calldata group, string calldata name, uint256 value) external;
 }
 
 /// @dev A minimal test base: the cheatcode handle and the assertions the suites need.
