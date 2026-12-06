@@ -28,6 +28,7 @@ const ARB_NODE = "0x00000000000000000000000000000000000000c8"; // NodeInterface 
 const SCHEMES = [
   {
     id: "leaf-wots",
+    label: "Leaf WOTS+",
     name: "Leaf WOTS+ (keccak, w=16, h=12), `LeafWotsFast`",
     artifact: "out/LeafWotsFast.t.sol/LeafWotsFastHarness.json",
     sigBytes: 67 * 32 + 12 * 32,
@@ -41,6 +42,7 @@ const SCHEMES = [
   },
   {
     id: "slh-dsa-sha2-128s",
+    label: "SLH-DSA-SHA2-128s",
     name: "SLH-DSA-SHA2-128s (FIPS 205), `SlhDsaSha2`",
     artifact: "out/SlhDsaHarness.sol/SlhDsaHarness.json",
     sigBytes: 7856,
@@ -54,6 +56,7 @@ const SCHEMES = [
   },
   {
     id: "slh-dsa-sha2-128f",
+    label: "SLH-DSA-SHA2-128f",
     name: "SLH-DSA-SHA2-128f (FIPS 205), `SlhDsaSha2`",
     artifact: "out/SlhDsaHarness.sol/SlhDsaHarness.json",
     sigBytes: 17088,
@@ -197,7 +200,7 @@ function localTable() {
 function chainTable(chains, px) {
   const head =
     "| Chain | Gas price (gwei) | Native token (USD) | " +
-    local.map((s) => s.id.replace("slh-dsa-", "SLH-DSA-").replace("leaf-wots", "Leaf WOTS+")).join(" | ") +
+    local.map((s) => s.label).join(" | ") +
     " | Notes |";
   const rows = [head, "|" + "---|".repeat(4 + local.length)];
   const cost = [];
@@ -221,7 +224,12 @@ function chainTable(chains, px) {
         notes.push("local gas model (override refused)");
       }
     }
-    if (c.opStack) notes.push("OP Stack: L1 data fee upper bound added");
+    if (c.opStack) {
+      const fees = local.map((s) => c.schemes[s.id].l1FeeWei).filter((x) => x !== undefined);
+      notes.push(
+        "OP Stack: L1 data fee (oracle upper bound) included" + (fees.length && fees.every((f) => f === "0") ? ", 0 at this reading" : ""),
+      );
+    }
     if (c.arbitrum) {
       const l1 = local.map((s) => c.schemes[s.id].l1Gas).filter((x) => x !== undefined);
       notes.push(
@@ -285,7 +293,7 @@ if (!offline) {
       if (!list.length) return null;
       const lo = list[0];
       const hi = list[list.length - 1];
-      return `- ${s.id}: cheapest ${lo.chain} ($${usdFmt(lo.usd)}), most expensive ${hi.chain} ($${usdFmt(hi.usd)})`;
+      return `- ${s.label}: cheapest ${lo.chain} ($${usdFmt(lo.usd)}), most expensive ${hi.chain} ($${usdFmt(hi.usd)})`;
     })
     .filter(Boolean)
     .join("\n");
