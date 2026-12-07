@@ -21,6 +21,26 @@ jobs:
       - name: Gas snapshots are up to date
         run: git diff --exit-code -- snapshots/
 
+  erc7579:
+    name: ERC-7579 module (inside OpenZeppelin AccountERC7579) and Halmos
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - uses: foundry-rs/foundry-toolchain@v1
+      - name: Module tests (cancun profile)
+        run: FOUNDRY_PROFILE=erc7579 forge test -vv
+      - name: Gas snapshot is up to date
+        run: git diff --exit-code -- snapshots/erc7579.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Halmos property checks
+        run: |
+          pip install halmos==0.3.3
+          halmos --match-contract LeafWotsValidatorHalmos --loop 100 --default-bytes-lengths 0,32,2559,2561 --solver-timeout-assertion 120000
+
   scripts:
     name: scripts
     runs-on: ubuntu-latest

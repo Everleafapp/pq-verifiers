@@ -11,6 +11,11 @@ Solidity verifiers for hash-based, post-quantum signatures, tested against publi
 | [`SlhDsaSha2`](src/slh-dsa/SlhDsaSha2.sol) | SLH-DSA-SHA2-128f (FIPS 205) | NIST ACVP-Server v1.1.0.43 sigVer (42 cases), OpenSSL 3.5.5 | 2,380,894 |
 | [`wots_poseidon`](cairo/src/wots_poseidon.cairo) (Cairo, Starknet) | Leaf WOTS+ over Poseidon: w = 16, 66 chains, trees of height 4 to 20 | TypeScript signer of [leaf-account-starknet](https://github.com/Everleafapp/leaf-account-starknet) | 2,688,322 L2 gas (worst digest 4,399,407) |
 
+An ERC-7579 validator module, [`LeafWotsValidator`](src/erc7579/LeafWotsValidator.sol), puts Leaf WOTS+ behind any
+modular smart account (ERC-7579 / ERC-4337): tested inside OpenZeppelin's `AccountERC7579`, checked against the
+ERC-7562 storage and opcode rules, with Halmos property checks. About 76,000–83,000 gas per validation; see
+[docs/erc7579.md](docs/erc7579.md).
+
 Falcon-512 and ML-DSA are not implemented here; [docs/falcon-mldsa.md](docs/falcon-mldsa.md) compares the existing
 Solidity verifiers (with their gas reproduced locally) and the precompile proposals.
 
@@ -48,6 +53,10 @@ Per-scheme notes: [WOTS+](docs/wots-leaf.md), [Merkle paths](docs/merkle.md), [S
 ```sh
 forge test                         # 31 tests: vectors, differential and bit-flip fuzz, gas snapshots
 FOUNDRY_PROFILE=ci forge test      # 2,000 fuzz runs
+
+git submodule update --init lib/openzeppelin-contracts
+FOUNDRY_PROFILE=erc7579 forge test # 12 tests: the validator module inside a real ERC-7579 account
+halmos --match-contract LeafWotsValidatorHalmos --loop 100 --default-bytes-lengths 0,32,2559,2561 --solver-timeout-assertion 120000
 ```
 
 Vectors live in [`test/vectors`](test/vectors), each folder with a README naming its source, version and hash:
@@ -120,7 +129,9 @@ src/merkle/MerkleAuthPath.sol   XMSS-style authentication paths
 src/wots/LeafWots.sol           Leaf WOTS+ reference (plain Solidity)
 src/wots/LeafWotsFast.sol       Leaf WOTS+ verifier (assembly)
 src/slh-dsa/SlhDsaSha2.sol      SLH-DSA-SHA2-128s/128f (FIPS 205)
-test/                           vector, fuzz and gas tests; harness contracts
+src/erc7579/LeafWotsValidator.sol  ERC-7579 validator module (Leaf WOTS+, one-time leaf counter per account)
+lib/openzeppelin-contracts      test-only: a real ERC-7579 account (git submodule, v5.7.0)
+test/                           vector, fuzz and gas tests; harness contracts; erc7579/ and halmos/ suites
 script/                         vector extraction and generation, gas table
 snapshots/                      measured gas and representative calldata
 gas/                            raw per-chain data, one file per run
