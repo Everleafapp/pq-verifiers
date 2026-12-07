@@ -52,6 +52,19 @@ Two things to keep apart when comparing:
   means about 314k gas floor for a 7,856-byte signature alone, compared with 127k at the EIP-2028 rate. The README's
   transaction column applies whichever is higher.
 
+## Starknet
+
+Starknet accounts are contracts, so any of these schemes can be an account signer there. Figures are L2 gas or
+Cairo steps, not EVM gas.
+
+| Verifier | Scheme | Claimed by authors | Measured here | Source |
+|---|---|---|---|---|
+| `wots_poseidon` (this repo, `cairo/`) | Leaf WOTS+ over Poseidon, one-time per leaf | | 2,688,322 L2 gas (worst digest 4,399,407), snforge 0.64.1 | `cairo/src/` |
+| S2morrow `falcon` | Falcon-512 (round 3), Poseidon hash-to-point | about 63,000 Cairo steps for a full verify | not run | [feltroidprime/s2morrow](https://github.com/feltroidprime/s2morrow) `4eff9ab` |
+
+starknet.js 11 ships a `Falcon512Signer` for the S2morrow account. A Falcon key signs many messages; a WOTS+ leaf
+signs once, so a WOTS+ account needs a leaf counter on-chain and a ledger in the signer. Sources read 2026-12-07.
+
 ## Security assumptions differ
 
 Hash-based schemes (WOTS+, SLH-DSA) rely only on properties of the hash function. Falcon and ML-DSA rely on the
