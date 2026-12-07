@@ -3,7 +3,12 @@ src = "src"
 out = "out"
 test = "test"
 script = "script"
-libs = []
+libs = ["lib"]
+remappings = ["@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/"]
+# The ERC-7579 tests run inside OpenZeppelin's AccountERC7579, which needs cancun (MCOPY): they have their own
+# profile (FOUNDRY_PROFILE=erc7579 forge test) and the default profile, which stays shanghai, skips them.
+no_match_path = "test/erc7579/*"
+skip = ["test/erc7579/**", "lib/**"]
 solc_version = "0.8.28"
 # shanghai (PUSH0) and nothing newer, so the libraries deploy on every chain in the gas table.
 evm_version = "shanghai"
@@ -25,3 +30,9 @@ runs = 2000
 [lint]
 # `1 << n` is intended everywhere it appears (bit masks), not a swapped shift.
 exclude_lints = ["incorrect-shift"]
+
+[profile.erc7579]
+evm_version = "cancun"
+match_path = "test/erc7579/*"
+no_match_path = "none"
+skip = []
