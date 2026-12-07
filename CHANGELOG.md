@@ -2,7 +2,11 @@
 
 ## Unreleased
 
-First public version.
+- `cairo/`: Leaf WOTS+ over Poseidon verifier for Starknet (from the leaf account), TypeScript signer vectors,
+  tampering and range tests, L2 gas benchmarks (2,688,322 L2 gas for a transaction-hash digest, height 4).
+- `docs/falcon-mldsa.md`: a Starknet section (S2morrow Falcon-512, not measured here).
+
+## First public version
 
 - `MerkleAuthPath`: tweaked (XMSS-style, keccak) and plain authentication path roots, memory and calldata variants.
 - `LeafWots`: readable reference verifier for the Leaf WOTS+ scheme (keccak, w = 16, height-12 tree).
