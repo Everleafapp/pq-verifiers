@@ -1,0 +1,19 @@
+[package]
+name = "pq_verifiers_cairo"
+version = "0.1.0"
+edition = "2024_07"
+description = "Hash-based signature verifiers for Starknet: Leaf WOTS+ over Poseidon."
+license = "MIT"
+repository = "https://github.com/Everleafapp/pq-verifiers"
+
+[dependencies]
+
+[dev-dependencies]
+snforge_std = "0.64.1"
+assert_macros = "2.22.0"
+
+[scripts]
+test = "snforge test"
+
+[tool.scarb]
+allow-prebuilt-plugins = ["snforge_std"]
