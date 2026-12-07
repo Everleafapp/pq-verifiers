@@ -1,7 +1,7 @@
 # pq-verifiers
 
 Solidity verifiers for hash-based, post-quantum signatures, tested against public vectors, with measured gas on
-12 EVM chains.
+12 EVM chains. A Cairo verifier for Starknet is in [`cairo/`](cairo).
 
 | Library | Scheme | Vectors | Verify gas (mean) |
 |---|---|---|---|
@@ -9,6 +9,7 @@ Solidity verifiers for hash-based, post-quantum signatures, tested against publi
 | [`MerkleAuthPath`](src/merkle/MerkleAuthPath.sol) | XMSS-style authentication paths, tweaked keccak (and plain) | Quantum Kit's full 4,096-leaf tree | 4,096 (height 12) |
 | [`SlhDsaSha2`](src/slh-dsa/SlhDsaSha2.sol) | SLH-DSA-SHA2-128s (FIPS 205) | NIST ACVP-Server v1.1.0.43 sigVer (42 cases), OpenSSL 3.5.5 | 827,447 |
 | [`SlhDsaSha2`](src/slh-dsa/SlhDsaSha2.sol) | SLH-DSA-SHA2-128f (FIPS 205) | NIST ACVP-Server v1.1.0.43 sigVer (42 cases), OpenSSL 3.5.5 | 2,380,894 |
+| [`wots_poseidon`](cairo/src/wots_poseidon.cairo) (Cairo, Starknet) | Leaf WOTS+ over Poseidon: w = 16, 66 chains, trees of height 4 to 20 | TypeScript signer of [leaf-account-starknet](https://github.com/Everleafapp/leaf-account-starknet) | 2,688,322 L2 gas (worst digest 4,399,407) |
 
 Falcon-512 and ML-DSA are not implemented here; [docs/falcon-mldsa.md](docs/falcon-mldsa.md) compares the existing
 Solidity verifiers (with their gas reproduced locally) and the precompile proposals.
@@ -102,6 +103,16 @@ Measured 2026-12-06T15:09:06Z by `node script/gas-table.mjs`: gas price from `et
 - SLH-DSA-SHA2-128f: cheapest Monad ($0.0021), most expensive Avalanche C-Chain ($0.115)
 <!-- gas-chains:end -->
 
+## Starknet (Cairo)
+
+[`cairo/`](cairo) is a separate Scarb package with the WOTS+ Poseidon verifier used by the Starknet leaf account.
+Starknet charges L2 gas instead of EVM gas, so its numbers are not comparable with the tables above; see
+[cairo/README.md](cairo/README.md) for the measured cost and the account-level comparison with an ECDSA account.
+
+```sh
+cd cairo && snforge test           # 13 tests
+```
+
 ## Layout
 
 ```text
@@ -114,6 +125,7 @@ script/                         vector extraction and generation, gas table
 snapshots/                      measured gas and representative calldata
 gas/                            raw per-chain data, one file per run
 docs/                           one page per scheme, gas method, comparison
+cairo/                          Starknet: WOTS+ over Poseidon (Scarb package, snforge tests)
 ci/github-actions.yml           CI workflow (copy to .github/workflows to enable)
 ```
 
